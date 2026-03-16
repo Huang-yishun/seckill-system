@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: seckill-mall
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/seckill_mall?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    database: mysql
+    database-platform: org.hibernate.dialect.MySQLDialect
+    properties:
+      hibernate:
+        format_sql: true
+        hbm2ddl:
+          auto: update
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    publisher-confirm-type: correlated
+    publisher-returns: true
+
+seckill:
+  order:
+    pay-timeout-minutes: 15
+  redis:
+    user-key-ttl-seconds: 7200
+  mq:
+    retry:
+      max-attempts: 3
+      initial-interval-ms: 200
+      multiplier: 2.0
+      max-interval-ms: 2000
+  rate-limit:
+    per-second: 200
+
+logging:
+  pattern:
+    level: "%5p [traceId:%X{traceId:-}]"
